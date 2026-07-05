@@ -1,0 +1,101 @@
+from tkinter import *
+import math , random ,  os 
+from tkinter import messagebox
+
+
+class Super: 
+    def __init__(self,root):
+        self.root=root
+        self.root.title("Super Market System :  سـوبر ماركيت")
+        self.root.geometry("1300x700+30+10")
+        self.root.resizable(False,False)
+        self.root.iconbitmap('C:\\Users\\star\\Desktop\\سوبر ماركت\\icoo.ico')
+        title = Label(self.root, text='ادارة المشاريع  سوبر ماركت ', bg='black', font=('tajawal', 20, 'bold'), fg='gold')
+        title.pack(fill=X)
+
+# بيانات المشروع
+      
+        F1=Frame(root,bd=2,bg='#0B4C5F',width=338,height=170)
+        F1.place(x=961,y=35)
+        tit = Label(F1, text='بيانات المشترى', bg='#0B4C5F', font=('tajawal', 13, 'bold'), fg='tomato')
+        tit.place(x=185,y=0)
+        his_name = Label(F1, text='اسم المشتري', bg='#0B4C5F', font=('tajawal', 12), fg='white')
+        his_name.place(x=230,y=40)
+        his_phone = Label(F1, text='رقم الهاتف', bg='#0B4C5F', font=('tajawal', 12), fg='white')
+        his_phone.place(x=235,y=70)
+        his_name=Label(F1,text='رقم الفاتورة ', bg='#0B4C5F',font=('tajawal',12),fg='white')
+        his_name.place(x=242,y=100)
+        Ent_name= Entry(F1,justify='center')
+        Ent_name.place(x=90,y=42)
+        Ent_phone=Entry(F1,justify='center')
+        Ent_phone.place(x=90,y =72)
+        Ent_bill=Entry(F1,justify='center')
+        Ent_bill.place(x=90,y=102)
+        btn_customer=Button(F1,text=' بحث ', font=('tajawal',10),width=8 ,height=5 ,bg='white')
+        btn_customer.place(x=3,y=       39)
+#============ fatora :bill ==========================
+      
+        titdd = Label(F1, text='[فاتورة المشتريات]', bg='#0B4C5F', font=('tajawal', 13, 'bold'), fg='gold')
+        titdd.place(x=125,y=135)
+        F3=Frame(root,bd=2,bg='white',width=338,height=400)
+        F3.place(x=961,y=205)
+        scrol_y = Scrollbar(F3,orient=VERTICAL)
+        self.txtarea=Text(F3,yscrollcommand=scrol_y.set)
+
+        scrol_y.pack(side=LEFT,fill=Y)
+        scrol_y.config(command=self.txtarea.yview)
+        self.txtarea.pack(fill=BOTH,expand=1)
+        #++++++++++++ PRICE ++++++++++++++++++++++++++++++++
+        F4=Frame(root,bd=2,bg='#0B4C5F',width=657,height=112)
+        F4.place(x=641,y=587)
+        hesab=Button(F4,text='الحساب ',font=('tajawal'),width=13,height=1 ,bg='#DBA901')
+
+        hesab.place(x=537,y=10)
+        fatora =Button(F4,text='تصدير الفاتورة ',font=('tajawal'),width=13,height=1 ,bg='#DBA901')
+        fatora.place(x=537,y=55)
+        clear =Button(F4,text='مسح ',font=('tajawal'),width=13,height=1 ,bg='#DBA901')
+        clear.place(x=417,y=10)
+        exit =Button(F4,text='خروج ',font=('tajawal'),width=13,height=1 ,bg='#DBA901')
+        exit.place(x=417,y=55)
+        lblol=Label(F4,text='الحساب الكلي للبقوليات',font=('tajawal',12,'bold'),bg='#0B4C5F',fg='gold')
+        lblol.place(x=220,y=10)
+        lblol2=Label(F4,text='حساب اللاوزم المنزلية ',font=('tajawal',12,'bold'),bg='#0B4C5F',fg='gold')
+        lblol2.place(x=220,y=40)
+        lblol3=Label(F4,text='حساب ادوات الكهربائية ',font=('tajawal',12,'bold'),bg='#0B4C5F',fg='gold')
+        lblol3.place(x=220,y=70)
+        entol1=Entry(F4,justify='center',width=24)
+        entol1.place(x=10,y=10)
+        entol2=Entry(F4,justify='center',width=24)
+        entol2.place(x=10,y=40)
+        entol3=Entry(F4,justify='center',width=24)
+        entol3.place(x=10,y=70)     
+        #=========================== items ==========================
+        FF2=Frame(root,bd=2,bg='#0B4C5F',width=318,height=664)
+        FF2.place(x=1,y=35)
+        t=Label(FF2,text=' البقوليات  ',bg='#0B4C5F',font=('tajawal',13,'bold'),fg='gold')
+        t.place(x=122,y=0)
+        bq1=Label(FF2,text=' العدس  ',bg='#0B4C5F',font=('tajawal',12),fg='white')
+        bq1.place(x=250,y=40)
+        bq2=Label(FF2,text=' الفاصوليا  ',bg='#0B4C5F',font=('tajawal',12),fg='white')
+        bq2.place(x=250,y=70)
+        bq3=Label(FF2,text=' اللحم  ',bg='#0B4C5F',font=('tajawal',12),fg='white')
+        bq3.place(x=250,y=100)
+        bq4=Label(FF2,text=' الدجاج  ',bg='#0B4C5F',font=('tajawal',12),fg='white')
+        bq4.place(x=250,y=130)
+        bq5=Label(FF2,text=' السمك  ',bg='#0B4C5F',font=('tajawal',12),fg='white')
+        bq5.place(x=250,y=160)
+        bq6=Label(FF2,text=' التونة  ',bg='#0B4C5F',font=('tajawal',12),fg='white')
+        bq6.place(x=250,y=190) 
+        bq7=Label(FF2,text=' الحمص  ',bg='#0B4C5F',font=('tajawal',12),fg='white')
+        bq7.place(x=250,y=220)
+        bq8=Label(FF2,text=' الفول  ',bg='#0B4C5F',font=('tajawal',12),fg='white')
+        bq8.place(x=250,y=250)
+        bq9=Label(FF2,text=' الذرة  ',bg='#0B4C5F',font=('tajawal',12),fg='white')
+        bq9.place(x=250,y=280)
+        bq10=Label(FF2,text=' البازلاء  ',bg='#0B4C5F',font=('tajawal',12),fg='white')
+        bq10.place(x=250,y=310)
+        
+        
+root = Tk()
+ob = Super(root)
+root.mainloop()
